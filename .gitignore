@@ -1,6 +1,7 @@
 proxy/certs/
 proxy/dist/
 .idea
+.junie
 .venv
 .env
 .env.dev
