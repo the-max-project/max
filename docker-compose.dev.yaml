@@ -10,6 +10,12 @@ services:
   assistant:
     volumes:
       - ./services/max-assistant:/app
+    ports:
+      - "127.0.0.1:${ASSISTANT_DEV_PORT:-9000}:80"
+    environment:
+      - ENABLE_DEMO_CONTROLS=${ENABLE_DEMO_CONTROLS:-false}
+      - DEMO_START_TIME=${DEMO_START_TIME:-}
+      - DEMO_CLOCK_SCALE=${DEMO_CLOCK_SCALE:-1.0}
     command: >
       sh -c "pip install -e . && \
              python -m uvicorn max_assistant.main:app \
