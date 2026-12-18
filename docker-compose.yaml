@@ -71,8 +71,12 @@ services:
       - ai-shared-network
       - default
     environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-ollama}
       - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://ollama:11434}
       - OLLAMA_MODEL_NAME=${OLLAMA_MODEL_NAME:-llama3}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL}
+      - OPENAI_MODEL=${OPENAI_MODEL}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
       - STT_WEBSOCKET_URL=${STT_WEBSOCKET_URL:-ws://stt/ws}
       - TTS_VOICE=${TTS_VOICE:-en_US-lessac-medium}
       - NEO4J_URI=${NEO4J_URI:-bolt://neo4j:7687}
@@ -158,7 +162,7 @@ services:
   # -------------------------------------------------------------------------------------
   ollama:
     container_name: ollama-${COMPOSE_TARGET:-dev}
-    profiles: [shared]
+    profiles: [ollama]
     build:
       context: ./services/ollama
       dockerfile: Dockerfile
